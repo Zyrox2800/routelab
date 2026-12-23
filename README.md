@@ -8,7 +8,7 @@ An interactive graph-search laboratory that compares breadth-first search (BFS),
 
 ![RouteLab running A* on a weighted grid, with a comparison of BFS, Dijkstra and A*](docs/screenshot.png)
 
-Captured by the Chromium integration test on a reproducible example grid.
+Captured by the Chromium integration test on a reproducible example grid (seed 42).
 
 ## Quick start
 
