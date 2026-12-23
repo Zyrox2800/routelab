@@ -4,6 +4,12 @@
 
 An interactive graph-search laboratory that compares breadth-first search (BFS), Dijkstra's algorithm and A* on editable weighted grids. Built with Python's standard library and vanilla JavaScript, with no runtime dependencies, accounts or API keys.
 
+## Application preview
+
+![RouteLab running A* on a weighted grid, with a comparison of BFS, Dijkstra and A*](docs/screenshot.png)
+
+Captured by the Chromium integration test on a reproducible example grid (seed 42).
+
 ## Quick start
 
 Requires Python 3.10 or newer. Extract or clone this repository, open a terminal in its root, and run:
