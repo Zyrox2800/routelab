@@ -7,7 +7,26 @@ function cancel(){version++;animation++;running=false;results=null;shown=null;$(
 function terrain(random){cancel();const next=rng(Number($('seed').value)||0);grid=Array.from({length:R},()=>Array.from({length:C},()=>random?(next()<.21?0:($('weighted').checked&&next()<.18?5:1)):1));start=9*C+2;goal=9*C+27;grid[9][2]=grid[9][27]=1;paint();}
 function paint(visited=new Set(),path=new Set()){for(let i=0;i<cells.length;i++){const v=grid[Math.floor(i/C)][i%C],b=cells[i];let cls=i===start?'start':i===goal?'goal':v===0?'wall':path.has(i)?'path':visited.has(i)?'visited':v>1?'weight':'';b.className='cell '+cls;b.textContent=i===start?'S':i===goal?'G':v>1&&cls==='weight'?v:'';b.setAttribute('aria-label',`Row ${Math.floor(i/C)+1}, column ${i%C+1}, ${i===start?'start':i===goal?'goal':v===0?'wall':'cost '+v}`);}}
 function edit(i){if(mode==='start'||mode==='goal'){if(i===(mode==='start'?goal:start))return;grid[Math.floor(i/C)][i%C]=1;if(mode==='start')start=i;else goal=i;}else{if(i===start||i===goal)return;grid[Math.floor(i/C)][i%C]=mode==='wall'?0:mode==='weight'?5:1;}cancel();paint();}
-for(let i=0;i<R*C;i++){const b=document.createElement('button');b.type='button';b.addEventListener('click',()=>edit(i));b.addEventListener('pointerenter',e=>{if(e.buttons===1&&['wall','weight','erase'].includes(mode))edit(i);});cells.push(b);$('grid').append(b);}
+let focusIndex=0;
+function focusCell(i, move=true){
+  if(i<0||i>=R*C)return;
+  cells[focusIndex].tabIndex=-1;
+  focusIndex=i;
+  cells[i].tabIndex=0;
+  if(move)cells[i].focus();
+}
+for(let i=0;i<R*C;i++){
+  const b=document.createElement('button');b.type='button';b.tabIndex=i===0?0:-1;
+  b.addEventListener('focus',()=>focusCell(i,false));
+  b.addEventListener('click',()=>edit(i));
+  b.addEventListener('pointerenter',e=>{if(e.buttons===1&&['wall','weight','erase'].includes(mode))edit(i);});
+  b.addEventListener('keydown',e=>{
+    const row=Math.floor(i/C),col=i%C;
+    const next={ArrowUp:row>0?i-C:i,ArrowDown:row<R-1?i+C:i,ArrowLeft:col>0?i-1:i,ArrowRight:col<C-1?i+1:i,Home:row*C,End:row*C+C-1}[e.key];
+    if(next!==undefined){e.preventDefault();focusCell(next);}
+  });
+  cells.push(b);$('grid').append(b);
+}
 for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
 function table(){const body=$('results');body.replaceChildren();for(const key of ['bfs','dijkstra','astar']){const r=results[key],tr=document.createElement('tr');if(key===$('algorithm').value)tr.className='selected-row';for(const v of [names[key],r.cost??'No route',r.path.length?r.path.length-1:'—',r.visited.length,r.runtime_ms.toFixed(3)]){const td=document.createElement('td');td.textContent=v;tr.append(td);}body.append(tr);}$('export').disabled=false;}
 function finish(r){animation++;paint(new Set(r.visited),new Set(r.path));$('status').textContent=r.path.length?`${names[$('algorithm').value]} found a route costing ${r.cost}.`:'No route exists on this grid.';}
