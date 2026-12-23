@@ -1,5 +1,7 @@
 # RouteLab
 
+[![Tests](https://github.com/Zyrox2800/routelab/actions/workflows/ci.yml/badge.svg)](https://github.com/Zyrox2800/routelab/actions/workflows/ci.yml)
+
 An interactive graph-search laboratory that compares breadth-first search (BFS), Dijkstra's algorithm and A* on editable weighted grids. Built with Python's standard library and vanilla JavaScript, with no runtime dependencies, accounts or API keys.
 
 ## Quick start
@@ -14,7 +16,7 @@ Open **http://127.0.0.1:8000** in your browser. Use `--port 8080` if port 8000 i
 
 ## What you can do
 
-- Draw walls, weighted terrain, and move the start/goal cells.
+- Draw walls, weighted terrain, and move the start/goal cells using the mouse or keyboard (arrow keys and Enter/Space).
 - Generate seeded terrain, or clear the board for controlled experiments.
 - Compare path cost, number of moves, expanded nodes and computation time.
 - Animate exploration for each algorithm and export results as CSV.
@@ -62,7 +64,7 @@ python -m unittest discover -s tests -v
 node --check routelab/static/app.js  # optional; Node.js required
 ```
 
-The 11 Python tests cover weighted detours, unreachable targets, equal endpoints, invalid inputs, reproducibility, agreement on seeded grids, path validity and local HTTP endpoint behaviour. The supplied GitHub Actions workflow runs these checks across three Python versions after upload. Python tests and JS syntax checks passed during development; live browser integration could not be exercised in the development environment because browser access to localhost was blocked. Test the interface locally before publishing a release.
+The 11 Python tests cover weighted detours, unreachable targets, equal endpoints, invalid inputs, reproducibility, agreement on seeded grids, path validity and local HTTP endpoint behaviour. The supplied GitHub Actions workflow runs these checks across three Python versions after upload. Python tests and JS syntax checks passed during development. A separate Chromium browser smoke test now runs in CI and captures a real application screenshot as a workflow artifact; see [Actions](https://github.com/Zyrox2800/routelab/actions/workflows/ci.yml) for the latest result and screenshot download. Playwright is a development-only dependency, not required to run RouteLab.
 
 ## Further work
 
